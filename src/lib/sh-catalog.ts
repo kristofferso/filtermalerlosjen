@@ -214,3 +214,25 @@ function decodeEntities(value: string) {
     )
     .replace(/&amp;/g, "&")
 }
+
+// JavaScript for the iOS shortcut "Kopier HTML" (Run JavaScript on Web Page).
+// Clicks "Vis flere produkter" until no more products load, then returns the
+// page HTML for the shortcut to copy.
+export const SH_SHORTCUT_SCRIPT = `const count = () => document.querySelectorAll(".product-card").length
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
+;(async () => {
+  for (let i = 0; i < 20; i++) {
+    const btn = document.getElementById("btnReadmoreProductList")
+    if (!btn) break
+    const before = count()
+    btn.click()
+    let grew = false
+    for (let t = 0; t < 30; t++) {
+      await sleep(300)
+      if (count() > before) { grew = true; break }
+    }
+    if (!grew) break
+  }
+  completion(document.documentElement.outerHTML)
+})()`

@@ -5,6 +5,7 @@ import type { Dashboard } from "./admin"
 import type { ShProduct, ShSyncPlan } from "@/lib/sh-catalog"
 import { Button } from "@/components/ui/button"
 import {
+  SH_SHORTCUT_SCRIPT,
   SH_UNUSUAL_PRICE_KR,
   buildShCoffeeDescription,
   parseShCatalogHtml,
@@ -147,6 +148,8 @@ function SyncSection({ dashboard }: { dashboard: Dashboard }) {
       </div>
 
       <div className="space-y-4 p-4 sm:p-5">
+        <ShortcutSetup />
+
         <div className="flex flex-wrap gap-2">
           {dashboard.suppliers.map((supplier) => (
             <Button
@@ -282,6 +285,61 @@ function SyncSection({ dashboard }: { dashboard: Dashboard }) {
         ) : null}
       </div>
     </section>
+  )
+}
+
+function ShortcutSetup() {
+  const [copied, setCopied] = useState(false)
+
+  async function copyScript() {
+    try {
+      await navigator.clipboard.writeText(SH_SHORTCUT_SCRIPT)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      setCopied(false)
+    }
+  }
+
+  return (
+    <details className="rounded-lg border border-border bg-muted/30">
+      <summary className="cursor-pointer p-3 text-sm font-medium">
+        Oppsett av snarveien «Kopier HTML»
+      </summary>
+      <div className="space-y-3 border-t border-border p-3 text-sm">
+        <ol className="list-decimal space-y-1 pl-5">
+          <li>
+            Åpne <strong>Snarveier</strong>, trykk <strong>+</strong> og kall
+            den «Kopier HTML».
+          </li>
+          <li>
+            Trykk <strong>ⓘ</strong>, slå på <strong>Vis i delingsark</strong>{" "}
+            og velg at den tar imot <strong>Safari-nettsider</strong>.
+          </li>
+          <li>
+            Legg til <strong>Kjør JavaScript på nettside</strong> og bytt ut
+            koden med skriptet under.
+          </li>
+          <li>
+            Legg til <strong>Kopier til utklipp</strong>.
+          </li>
+          <li>
+            Slå på <strong>Tillat kjøring av skript</strong> under Innstillinger
+            → Apper → Snarveier → Avansert.
+          </li>
+        </ol>
+        <p className="text-muted-foreground">
+          Skriptet trykker «Vis flere produkter» til alt er lastet, og kopierer
+          så hele siden.
+        </p>
+        <pre className="max-h-64 overflow-auto rounded-md border border-border bg-background p-3 font-mono text-xs">
+          {SH_SHORTCUT_SCRIPT}
+        </pre>
+        <Button type="button" variant="outline" size="sm" onClick={copyScript}>
+          {copied ? "Kopiert!" : "Kopier skript"}
+        </Button>
+      </div>
+    </details>
   )
 }
 
