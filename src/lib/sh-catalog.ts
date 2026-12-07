@@ -217,7 +217,8 @@ function decodeEntities(value: string) {
 
 // JavaScript for the iOS shortcut "Kopier HTML" (Run JavaScript on Web Page).
 // Clicks "Vis flere produkter" until no more products load, then returns the
-// page HTML for the shortcut to copy.
+// page HTML for the shortcut to copy. Pasted into a desktop browser console,
+// it copies the HTML with the console's copy() instead.
 export const SH_SHORTCUT_SCRIPT = `const count = () => document.querySelectorAll(".product-card").length
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -234,5 +235,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
     }
     if (!grew) break
   }
-  completion(document.documentElement.outerHTML)
+  const html = document.documentElement.outerHTML
+  if (typeof completion === "function") completion(html)
+  else if (typeof copy === "function") {
+    copy(html)
+    console.log(count() + " produkter kopiert")
+  } else console.log(html)
 })()`

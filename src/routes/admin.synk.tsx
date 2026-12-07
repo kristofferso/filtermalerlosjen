@@ -330,7 +330,8 @@ function ShortcutSetup() {
         </ol>
         <p className="text-muted-foreground">
           Skriptet trykker «Vis flere produkter» til alt er lastet, og kopierer
-          så hele siden.
+          så hele siden. På PC kan du i stedet lime det inn i nettleserens
+          konsoll (F12 → Console) på kaffeoversikten.
         </p>
         <pre className="max-h-64 overflow-auto rounded-md border border-border bg-background p-3 font-mono text-xs">
           {SH_SHORTCUT_SCRIPT}
